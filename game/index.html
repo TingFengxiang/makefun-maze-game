@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b101b">
+  <title>Lantern Maze</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main id="stage" data-screen="title" aria-label="Lantern Maze">
+    <canvas id="game" tabindex="-1" aria-label="Labyrinth, minimap, and run stats"></canvas>
+    <p id="status" class="visually-hidden" role="status" aria-live="polite">
+      Collect three gems and reach the golden gate. Move with the arrow keys or W, A, S, and D.
+    </p>
+
+    <button id="sound" class="control" type="button" aria-pressed="true">
+      <span class="sound-icon" aria-hidden="true"></span> <span id="sound-label">Sound on</span>
+    </button>
+    <button id="pause" class="control" type="button" aria-keyshortcuts="P Escape" disabled>
+      <span class="pause-icon" aria-hidden="true"></span> Pause
+    </button>
+
+    <div id="direction-pad" aria-label="Movement controls" role="group">
+      <button class="control" type="button" data-direction="left" aria-label="Move left" disabled>←</button>
+      <button class="control" type="button" data-direction="up" aria-label="Move up" disabled>↑</button>
+      <button class="control" type="button" data-direction="down" aria-label="Move down" disabled>↓</button>
+      <button class="control" type="button" data-direction="right" aria-label="Move right" disabled>→</button>
+    </div>
+    <button id="hint" class="control" type="button" aria-keyshortcuts="H" title="Flash the shortest route to the golden gate" disabled>
+      <span class="hint-icon" aria-hidden="true">✧</span> Solve hint
+    </button>
+
+    <button id="primary" class="control" type="button">Begin expedition <span aria-hidden="true">→</span></button>
+    <button id="retry" class="control" type="button" hidden>Retry level</button>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
